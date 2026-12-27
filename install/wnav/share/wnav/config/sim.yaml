@@ -1,0 +1,9 @@
+/**:
+  ros__parameters:
+    use_sim_time: true
+    scan_topic: /scan
+    odom_topic: /odom
+    imu_topic: /imu
+    lidar_x: 0.15
+    lidar_yaw: 0.0
+    v_max: 0.5

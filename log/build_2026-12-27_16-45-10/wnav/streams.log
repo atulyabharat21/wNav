@@ -1,0 +1,72 @@
+[0.627s] Invoking command in '/home/unixd/wnav_ws/src/wnav': PYTHONPATH=/home/unixd/wnav_ws/build/wnav/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wnav build --build-base /home/unixd/wnav_ws/build/wnav/build install --record /home/unixd/wnav_ws/build/wnav/install.log --install-scripts $base/lib/wnav --single-version-externally-managed install_data
+[0.785s] running egg_info
+[0.785s] creating ../../build/wnav/wnav.egg-info
+[0.795s] writing ../../build/wnav/wnav.egg-info/PKG-INFO
+[0.795s] writing dependency_links to ../../build/wnav/wnav.egg-info/dependency_links.txt
+[0.795s] writing entry points to ../../build/wnav/wnav.egg-info/entry_points.txt
+[0.795s] writing requirements to ../../build/wnav/wnav.egg-info/requires.txt
+[0.795s] writing top-level names to ../../build/wnav/wnav.egg-info/top_level.txt
+[0.795s] writing manifest file '../../build/wnav/wnav.egg-info/SOURCES.txt'
+[0.815s] reading manifest file '../../build/wnav/wnav.egg-info/SOURCES.txt'
+[0.815s] writing manifest file '../../build/wnav/wnav.egg-info/SOURCES.txt'
+[0.815s] running build
+[0.815s] running build_py
+[0.815s] creating /home/unixd/wnav_ws/build/wnav/build
+[0.815s] creating /home/unixd/wnav_ws/build/wnav/build/lib
+[0.816s] creating /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+[0.816s] copying wnav/env.py -> /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+[0.816s] copying wnav/bind_sensor.py -> /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+[0.816s] copying wnav/__init__.py -> /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+[0.816s] copying wnav/planner_node.py -> /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+[0.816s] copying wnav/planner.py -> /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+[0.816s] copying wnav/common.py -> /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+[0.816s] copying wnav/policy.py -> /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+[0.817s] copying wnav/navigator_node.py -> /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+[0.817s] running install
+[0.820s] running install_lib
+[0.830s] creating /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+[0.830s] copying /home/unixd/wnav_ws/build/wnav/build/lib/wnav/env.py -> /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+[0.830s] copying /home/unixd/wnav_ws/build/wnav/build/lib/wnav/bind_sensor.py -> /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+[0.831s] copying /home/unixd/wnav_ws/build/wnav/build/lib/wnav/__init__.py -> /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+[0.831s] copying /home/unixd/wnav_ws/build/wnav/build/lib/wnav/planner_node.py -> /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+[0.831s] copying /home/unixd/wnav_ws/build/wnav/build/lib/wnav/planner.py -> /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+[0.831s] copying /home/unixd/wnav_ws/build/wnav/build/lib/wnav/common.py -> /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+[0.832s] copying /home/unixd/wnav_ws/build/wnav/build/lib/wnav/policy.py -> /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+[0.832s] copying /home/unixd/wnav_ws/build/wnav/build/lib/wnav/navigator_node.py -> /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+[0.832s] byte-compiling /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav/env.py to env.cpython-312.pyc
+[0.835s] byte-compiling /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav/bind_sensor.py to bind_sensor.cpython-312.pyc
+[0.836s] byte-compiling /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav/__init__.py to __init__.cpython-312.pyc
+[0.836s] byte-compiling /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav/planner_node.py to planner_node.cpython-312.pyc
+[0.836s] byte-compiling /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav/planner.py to planner.cpython-312.pyc
+[0.837s] byte-compiling /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav/common.py to common.cpython-312.pyc
+[0.838s] byte-compiling /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav/policy.py to policy.cpython-312.pyc
+[0.838s] byte-compiling /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav/navigator_node.py to navigator_node.cpython-312.pyc
+[0.839s] running install_data
+[0.840s] creating /home/unixd/wnav_ws/install/wnav/share/ament_index
+[0.840s] creating /home/unixd/wnav_ws/install/wnav/share/ament_index/resource_index
+[0.840s] creating /home/unixd/wnav_ws/install/wnav/share/ament_index/resource_index/packages
+[0.840s] copying resource/wnav -> /home/unixd/wnav_ws/install/wnav/share/ament_index/resource_index/packages
+[0.840s] copying package.xml -> /home/unixd/wnav_ws/install/wnav/share/wnav
+[0.840s] creating /home/unixd/wnav_ws/install/wnav/share/wnav/launch
+[0.840s] copying launch/sim.launch.py -> /home/unixd/wnav_ws/install/wnav/share/wnav/launch
+[0.840s] copying launch/nav.launch.py -> /home/unixd/wnav_ws/install/wnav/share/wnav/launch
+[0.840s] creating /home/unixd/wnav_ws/install/wnav/share/wnav/config
+[0.840s] copying config/bridge.yaml -> /home/unixd/wnav_ws/install/wnav/share/wnav/config
+[0.841s] copying config/sim.yaml -> /home/unixd/wnav_ws/install/wnav/share/wnav/config
+[0.841s] copying config/warehouse.yaml -> /home/unixd/wnav_ws/install/wnav/share/wnav/config
+[0.841s] copying config/hardware.yaml -> /home/unixd/wnav_ws/install/wnav/share/wnav/config
+[0.841s] creating /home/unixd/wnav_ws/install/wnav/share/wnav/urdf
+[0.841s] copying urdf/qbot.urdf:Zone.Identifier -> /home/unixd/wnav_ws/install/wnav/share/wnav/urdf
+[0.841s] copying urdf/qbot.urdf -> /home/unixd/wnav_ws/install/wnav/share/wnav/urdf
+[0.841s] creating /home/unixd/wnav_ws/install/wnav/share/wnav/worlds
+[0.841s] copying worlds/warehouse.sdf -> /home/unixd/wnav_ws/install/wnav/share/wnav/worlds
+[0.841s] creating /home/unixd/wnav_ws/install/wnav/share/wnav/models
+[0.841s] copying models/policy.npz -> /home/unixd/wnav_ws/install/wnav/share/wnav/models
+[0.841s] running install_egg_info
+[0.852s] Copying ../../build/wnav/wnav.egg-info to /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav-0.1.0-py3.12.egg-info
+[0.853s] running install_scripts
+[0.926s] Installing bind_sensor script to /home/unixd/wnav_ws/install/wnav/lib/wnav
+[0.926s] Installing navigator script to /home/unixd/wnav_ws/install/wnav/lib/wnav
+[0.926s] Installing planner script to /home/unixd/wnav_ws/install/wnav/lib/wnav
+[0.927s] writing list of installed files to '/home/unixd/wnav_ws/build/wnav/install.log'
+[0.945s] Invoked command in '/home/unixd/wnav_ws/src/wnav' returned '0': PYTHONPATH=/home/unixd/wnav_ws/build/wnav/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wnav build --build-base /home/unixd/wnav_ws/build/wnav/build install --record /home/unixd/wnav_ws/build/wnav/install.log --install-scripts $base/lib/wnav --single-version-externally-managed install_data

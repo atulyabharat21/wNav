@@ -1,0 +1,6 @@
+source;share/wnav/hook/pythonpath.ps1
+source;share/wnav/hook/pythonpath.dsv
+source;share/wnav/hook/pythonpath.sh
+source;share/wnav/hook/ament_prefix_path.ps1
+source;share/wnav/hook/ament_prefix_path.dsv
+source;share/wnav/hook/ament_prefix_path.sh

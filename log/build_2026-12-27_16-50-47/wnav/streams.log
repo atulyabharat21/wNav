@@ -1,0 +1,23 @@
+[0.632s] Invoking command in '/home/unixd/wnav_ws/src/wnav': PS1=(wnav_rl) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/unixd/wnav_ws/build/wnav/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(wnav_rl) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wnav build --build-base /home/unixd/wnav_ws/build/wnav/build install --record /home/unixd/wnav_ws/build/wnav/install.log --install-scripts $base/lib/wnav --single-version-externally-managed install_data
+[0.783s] running egg_info
+[0.793s] writing ../../build/wnav/wnav.egg-info/PKG-INFO
+[0.795s] writing dependency_links to ../../build/wnav/wnav.egg-info/dependency_links.txt
+[0.795s] writing entry points to ../../build/wnav/wnav.egg-info/entry_points.txt
+[0.795s] writing requirements to ../../build/wnav/wnav.egg-info/requires.txt
+[0.796s] writing top-level names to ../../build/wnav/wnav.egg-info/top_level.txt
+[0.817s] reading manifest file '../../build/wnav/wnav.egg-info/SOURCES.txt'
+[0.819s] writing manifest file '../../build/wnav/wnav.egg-info/SOURCES.txt'
+[0.819s] running build
+[0.819s] running build_py
+[0.821s] running install
+[0.824s] running install_lib
+[0.837s] running install_data
+[0.838s] running install_egg_info
+[0.849s] removing '/home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav-0.1.0-py3.12.egg-info' (and everything under it)
+[0.851s] Copying ../../build/wnav/wnav.egg-info to /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav-0.1.0-py3.12.egg-info
+[0.851s] running install_scripts
+[0.921s] Installing bind_sensor script to /home/unixd/wnav_ws/install/wnav/lib/wnav
+[0.923s] Installing navigator script to /home/unixd/wnav_ws/install/wnav/lib/wnav
+[0.924s] Installing planner script to /home/unixd/wnav_ws/install/wnav/lib/wnav
+[0.924s] writing list of installed files to '/home/unixd/wnav_ws/build/wnav/install.log'
+[0.940s] Invoked command in '/home/unixd/wnav_ws/src/wnav' returned '0': PS1=(wnav_rl) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/unixd/wnav_ws/build/wnav/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(wnav_rl) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wnav build --build-base /home/unixd/wnav_ws/build/wnav/build install --record /home/unixd/wnav_ws/build/wnav/install.log --install-scripts $base/lib/wnav --single-version-externally-managed install_data

@@ -1,0 +1,12 @@
+# Single source of truth: used by training, the planner and the Gazebo world.
+size: [8.0, 6.0]            # metres (x, y); map origin is the lower-left corner
+resolution: 0.1             # grid cell size
+inflation: 0.45             # planner clearance from robot centre
+start: [1.0, 0.8, 0.0]      # x, y, yaw of the robot at power-on / spawn
+shelves:                    # [centre_x, centre_y, size_x, size_y]
+  - [2.2, 3.0, 0.5, 3.0]
+  - [4.0, 3.0, 0.5, 3.0]
+  - [5.8, 3.0, 0.5, 3.0]
+surprise_boxes:             # in Gazebo only; the planner does NOT know these
+  - [3.3, 3.0, 0.25, 0.25]
+  - [5.0, 5.4, 0.25, 0.25]

@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<robot name="qbot">
+  <link name="base_footprint"></link>
+  <link name="base_link"><visual><origin xyz="0 0 0.015" rpy="0 0 0"/><geometry><cylinder radius="0.285" length="0.13"/></geometry><material name="base_link_m"><color rgba="0.2 0.2 0.2 1"/></material></visual><collision><origin xyz="0 0 0.015" rpy="0 0 0"/><geometry><cylinder radius="0.285" length="0.13"/></geometry></collision><inertial><mass value="16"/><inertia ixx="0.35" iyy="0.35" izz="0.65" ixy="0" ixz="0" iyz="0"/></inertial></link>
+  <joint name="base_link_joint" type="fixed"><parent link="base_footprint"/><child link="base_link"/><origin xyz="0 0 0.112"/></joint>
+  <link name="left_wheel"><visual><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.04445" length="0.025"/></geometry><material name="left_wheel_m"><color rgba="0.8 0 0 1"/></material></visual><collision><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.04445" length="0.025"/></geometry></collision><inertial><mass value="0.4"/><inertia ixx="0.00022" iyy="0.0004" izz="0.00022" ixy="0" ixz="0" iyz="0"/></inertial></link>
+  <joint name="left_wheel_joint" type="continuous"><parent link="base_link"/><child link="left_wheel"/><origin xyz="0 0.1964 -0.06755"/><axis xyz="0 1 0"/></joint>
+  <gazebo reference="left_wheel"><mu1>1.2</mu1><mu2>1.2</mu2></gazebo>
+  <link name="right_wheel"><visual><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.04445" length="0.025"/></geometry><material name="right_wheel_m"><color rgba="0.8 0 0 1"/></material></visual><collision><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.04445" length="0.025"/></geometry></collision><inertial><mass value="0.4"/><inertia ixx="0.00022" iyy="0.0004" izz="0.00022" ixy="0" ixz="0" iyz="0"/></inertial></link>
+  <joint name="right_wheel_joint" type="continuous"><parent link="base_link"/><child link="right_wheel"/><origin xyz="0 -0.1964 -0.06755"/><axis xyz="0 1 0"/></joint>
+  <gazebo reference="right_wheel"><mu1>1.2</mu1><mu2>1.2</mu2></gazebo>
+  <link name="caster0"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><sphere radius="0.0435"/></geometry><material name="caster0_m"><color rgba="0.2 0.2 0.2 1"/></material></visual><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><sphere radius="0.0435"/></geometry></collision><inertial><mass value="0.05"/><inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0"/></inertial></link>
+  <joint name="caster0_joint" type="fixed"><parent link="base_link"/><child link="caster0"/><origin xyz="0.15 0.13 -0.06755"/></joint>
+  <gazebo reference="caster0"><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
+  <link name="caster1"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><sphere radius="0.0435"/></geometry><material name="caster1_m"><color rgba="0.2 0.2 0.2 1"/></material></visual><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><sphere radius="0.0435"/></geometry></collision><inertial><mass value="0.05"/><inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0"/></inertial></link>
+  <joint name="caster1_joint" type="fixed"><parent link="base_link"/><child link="caster1"/><origin xyz="0.15 -0.13 -0.06755"/></joint>
+  <gazebo reference="caster1"><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
+  <link name="caster2"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><sphere radius="0.0435"/></geometry><material name="caster2_m"><color rgba="0.2 0.2 0.2 1"/></material></visual><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><sphere radius="0.0435"/></geometry></collision><inertial><mass value="0.05"/><inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0"/></inertial></link>
+  <joint name="caster2_joint" type="fixed"><parent link="base_link"/><child link="caster2"/><origin xyz="-0.15 0.13 -0.06755"/></joint>
+  <gazebo reference="caster2"><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
+  <link name="caster3"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><sphere radius="0.0435"/></geometry><material name="caster3_m"><color rgba="0.2 0.2 0.2 1"/></material></visual><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><sphere radius="0.0435"/></geometry></collision><inertial><mass value="0.05"/><inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0"/></inertial></link>
+  <joint name="caster3_joint" type="fixed"><parent link="base_link"/><child link="caster3"/><origin xyz="-0.15 -0.13 -0.06755"/></joint>
+  <gazebo reference="caster3"><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
+  <link name="lidar_link"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.03 0.03 0.03"/></geometry><material name="lidar_link_m"><color rgba="0.2 0.2 0.2 1"/></material></visual><inertial><mass value="0.01"/><inertia ixx="1e-06" iyy="1e-06" izz="1e-06" ixy="0" ixz="0" iyz="0"/></inertial></link>
+  <joint name="lidar_link_joint" type="fixed"><parent link="base_link"/><child link="lidar_link"/><origin xyz="0.15 0 0.2"/></joint>
+  <link name="imu_link"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.03 0.03 0.03"/></geometry><material name="imu_link_m"><color rgba="0.2 0.2 0.2 1"/></material></visual><inertial><mass value="0.01"/><inertia ixx="1e-06" iyy="1e-06" izz="1e-06" ixy="0" ixz="0" iyz="0"/></inertial></link>
+  <joint name="imu_link_joint" type="fixed"><parent link="base_link"/><child link="imu_link"/><origin xyz="0 0 -0.04"/></joint>
+  <link name="camera_link"><visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.03 0.03 0.03"/></geometry><material name="camera_link_m"><color rgba="0.2 0.2 0.2 1"/></material></visual><inertial><mass value="0.01"/><inertia ixx="1e-06" iyy="1e-06" izz="1e-06" ixy="0" ixz="0" iyz="0"/></inertial></link>
+  <joint name="camera_link_joint" type="fixed"><parent link="base_link"/><child link="camera_link"/><origin xyz="0.261 0 0.03"/></joint>
+  <gazebo reference="lidar_link"><sensor name="lidar" type="gpu_lidar"><always_on>true</always_on>
+    <update_rate>10</update_rate><topic>scan</topic><gz_frame_id>lidar_link</gz_frame_id>
+    <lidar><scan><horizontal><samples>360</samples><min_angle>-3.14159</min_angle>
+    <max_angle>3.14159</max_angle></horizontal></scan>
+    <range><min>0.12</min><max>10</max></range>
+    <noise><type>gaussian</type><stddev>0.02</stddev></noise></lidar></sensor></gazebo>
+  <gazebo reference="imu_link"><sensor name="imu" type="imu"><always_on>true</always_on>
+    <update_rate>50</update_rate><topic>imu</topic><gz_frame_id>imu_link</gz_frame_id></sensor></gazebo>
+  <gazebo reference="camera_link"><sensor name="cam" type="camera"><always_on>true</always_on>
+    <update_rate>10</update_rate><topic>camera/image_raw</topic><gz_frame_id>camera_link</gz_frame_id>
+    <camera><horizontal_fov>1.21</horizontal_fov><image><width>320</width><height>240</height></image>
+    </camera></sensor></gazebo>
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint><right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.3928</wheel_separation><wheel_radius>0.04445</wheel_radius>
+      <max_linear_acceleration>1.0</max_linear_acceleration>
+      <min_linear_acceleration>-1.0</min_linear_acceleration>
+      <topic>cmd_vel</topic><odom_topic>odom</odom_topic><tf_topic>tf</tf_topic>
+      <frame_id>odom</frame_id><child_frame_id>base_footprint</child_frame_id>
+      <odom_publish_frequency>30</odom_publish_frequency>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher"><topic>joint_states</topic></plugin>
+  </gazebo>
+</robot>

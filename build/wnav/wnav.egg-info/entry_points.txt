@@ -1,0 +1,4 @@
+[console_scripts]
+bind_sensor = wnav.bind_sensor:main
+navigator = wnav.navigator_node:main
+planner = wnav.planner_node:main

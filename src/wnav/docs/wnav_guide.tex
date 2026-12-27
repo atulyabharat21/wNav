@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs,tabularx,listings,xcolor,tikz,microtype}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage[hidelinks]{hyperref}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,rulecolor=\color{black!25},
+  columns=fullflexible,keepspaces=true,showstringspaces=false,upquote=true}
+\lstnewenvironment{sh}{\lstset{language=bash}}{}
+\tikzset{b/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt,font=\small},
+  d/.style={draw,diamond,aspect=2.4,align=center,inner sep=1pt,font=\small},
+  a/.style={-{Stealth},thick}}
+\newcommand{\checkpoint}[1]{\par\smallskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textbf{Checkpoint.} #1}}\par\smallskip}
+\newcommand{\file}[2]{\subsection*{\texttt{\detokenize{#1}}}\lstinputlisting[language=#2]{../#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\title{\textbf{Autonavigating Warehouse Bot (\texttt{wnav})}\\[3pt]\large QBot Platform, ROS 2, A* + Reinforcement Learning}
+\author{Implementation guide for Atulya}\date{December 2026}
+\begin{document}\maketitle\tableofcontents\newpage
+
+\section{Method}
+\subsection{Problem and design}
+Your notes ask for: (1) the shortest route on a grid from source to destination, (2) waypoint following while avoiding obstacles, judged on pace, no collision and an optimised route.
+
+\textbf{One change from the notes:} RL is \emph{not} used to choose the route. A* returns the optimal path on the grid with no training, and a new map needs no retraining. RL (PPO) is used only for the local job of following that path and going around things that are not on the map.
+
+\begin{center}\begin{tikzpicture}[node distance=7mm and 9mm]
+\node[b](l){LiDAR\\\texttt{/scan}};
+\node[b,below=of l](o){Odometry\\\texttt{/odom}};
+\node[b,below=of o](i){IMU, camera};
+\node[b,right=of o](bs){\texttt{bind\_sensor}\\36 sectors, $v$, $\omega$};
+\node[b,right=of bs](nav){\texttt{navigator}\\PPO policy\\+ safety stop};
+\node[b,above=of nav](pl){\texttt{planner}\\grid A*};
+\node[b,above=of pl](g){Goal \texttt{/goal\_pose}\\+ map YAML};
+\node[b,right=of nav](r){Gazebo or\\QBot};
+\draw[a](l.east)--(bs.west);\draw[a](o)--(bs);\draw[a](i.east)--(bs.west);
+\draw[a](bs)--node[above,font=\scriptsize]{state}(nav);
+\draw[a](g)--(pl);\draw[a](pl)--node[right,font=\scriptsize]{\texttt{/wnav/path}}(nav);
+\draw[a](nav)--node[above,font=\scriptsize]{\texttt{/cmd\_vel}}(r);
+\end{tikzpicture}\end{center}
+The planner also reads \texttt{/odom} for the start cell. The navigator reads \texttt{/scan} directly for the safety stop, so the stop does not depend on the learned part.
+
+\subsection{Why two simulators}
+\begin{center}\begin{tikzpicture}[node distance=8mm]
+\node[b](m){Map YAML};\node[b,right=of m](t){Train in 2-D\\Python env};\node[b,right=of t](e){Evaluate\\(fixed seeds)};
+\node[b,right=of e](gz){Validate in\\Gazebo};\node[b,right=of gz](hw){Deploy on\\QBot};
+\draw[a](m)--(t);\draw[a](t)--node[above,font=\scriptsize]{npz}(e);\draw[a](e)--(gz);\draw[a](gz)--(hw);
+\end{tikzpicture}\end{center}
+PPO needs millions of steps. The 2-D environment ran at about 2000--2800 steps/s on a single CPU core here; a rendered Gazebo world is far slower. Gazebo is therefore the validation stage. The observation function is one file (\texttt{wnav/common.py}) used by both training and ROS, so they cannot drift apart.
+
+\subsection{Policy interface}
+\begin{tabularx}{\linewidth}{lX}\toprule
+Observation (42) & 36 lidar sectors as $\exp(-\max(d-0.29,0)/0.6)$; carrot distance, $\sin$ and $\cos$ of carrot heading; $v$, $\omega$; goal distance\\
+Action (2) & $v\in[0,0.5]$ m/s, $\omega\in[-1.5,1.5]$ rad/s\\
+Carrot & point 0.9 m ahead on the A* path\\
+Reward & $+2$ per metre of path progress, small heading bonus, $-0.02$ per step, penalties near obstacles and for turning, $+10$ goal, $-15$ collision\\
+Randomisation & lidar noise and dropouts, speed gain 0.85--1.1, 0--1 step delay, 0--3 unmapped boxes\\
+Network & two tanh layers of 128\\\bottomrule\end{tabularx}
+
+The camera is bridged and health-checked but is not a policy input in this version. The IMU supplies $\omega$. Position comes from odometry.
+
+\subsection{Measured results (2-D environment, 200 episodes per row)}
+About 3.1 million training steps. Boxes were placed so that at least 12 cm per side remains for the robot.
+
+\begin{tabular}{llrrrr}\toprule
+Controller & Boxes & Success & Collision & Time (s) & Driven / planned\\\midrule
+Pursuit + safety & 0 & 87.5\% & 8.5\% & 10.3 & 0.92\\
+PPO & 0 & 98.0\% & 0.0\% & 10.9 & 0.97\\
+PPO + safety & 0 & 98.0\% & 0.0\% & 10.9 & 0.97\\
+Pursuit + safety & $\le3$ & 39.0\% & 8.0\% & 10.2 & 0.92\\
+PPO & $\le3$ & 84.5\% & 7.5\% & 12.4 & 1.07\\
+PPO + safety & $\le3$ & 84.0\% & 1.0\% & 12.9 & 1.11\\\bottomrule\end{tabular}
+
+Time and ratio are averaged over successful runs. The ratio can be below 1 because a run ends 0.25 m before the goal.
+
+\textbf{What has and has not been tested.} Training, evaluation and a loop-back test of the three nodes (stubbed \texttt{rclpy}, 2-D robot) were run. ROS 2, TF, the bridge, Gazebo and the real QBot were \emph{not} run. Treat Phases 3--5 as needing verification.
+
+\section{Phase 0: WSL2 and ROS 2 Jazzy}
+In Windows PowerShell (Windows 11 recommended, for GUI windows):
+\begin{sh}
+wsl --update
+wsl --install -d Ubuntu-24.04
+\end{sh}
+Inside Ubuntu:
+\begin{sh}
+sudo apt update && sudo apt install -y software-properties-common curl
+sudo add-apt-repository -y universe
+export V=$(curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest | grep -F tag_name | awk -F'"' '{print $4}')
+curl -L -o /tmp/ros.deb "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${V}/ros2-apt-source_${V}.noble_all.deb"
+sudo dpkg -i /tmp/ros.deb
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y ros-jazzy-desktop ros-dev-tools ros-jazzy-ros-gz \
+  ros-jazzy-teleop-twist-keyboard python3-numpy python3-yaml python3-venv mesa-utils unzip
+echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc && source ~/.bashrc
+\end{sh}
+\checkpoint{\texttt{ros2 run demo\_nodes\_cpp talker} prints messages. \texttt{gz sim shapes.sdf} opens a window. \texttt{glxinfo -B} shows a \texttt{D3D12} renderer if the GPU is used.}
+
+\section{Phase 1: Package setup}
+Your notes start with \texttt{ros2 pkg create wnav --build-type ament\_python}. The supplied zip already is that package, so unpack it instead:
+\begin{sh}
+mkdir -p ~/wnav_ws/src && cd ~/wnav_ws/src
+unzip /mnt/c/Users/<you>/Downloads/wnav.zip      # creates ./wnav
+cd ~/wnav_ws && colcon build && source install/setup.bash
+echo "source ~/wnav_ws/install/setup.bash" >> ~/.bashrc
+\end{sh}
+Keep the workspace in the Linux filesystem, not under \texttt{/mnt/c}, which is much slower.
+
+\begin{tabularx}{\linewidth}{lX}\toprule
+File & Role\\\midrule
+\texttt{config/warehouse.yaml} & map, start pose, unmapped test boxes\\
+\texttt{wnav/common.py} & observation, action scaling, carrot, safety stop, frames\\
+\texttt{wnav/planner.py} & grid, A*, smoothing\\
+\texttt{wnav/env.py} & Gymnasium training environment\\
+\texttt{wnav/bind\_sensor.py} & your \texttt{bindSensor} node\\
+\texttt{wnav/planner\_node.py}, \texttt{navigator\_node.py} & route and drive\\
+\texttt{scripts/} & train, evaluate, generate URDF and world\\
+\texttt{models/} & trained \texttt{policy.npz} and resumable \texttt{ppo\_wnav.zip}\\
+\texttt{test/loopback.py} & no-ROS test of the three nodes (run in the venv)\\\bottomrule\end{tabularx}
+
+\checkpoint{\texttt{ros2 pkg executables wnav} lists \texttt{bind\_sensor}, \texttt{navigator}, \texttt{planner}.}
+
+\section{Phase 2: Train and evaluate (no Gazebo)}
+Use a separate virtual environment so PyTorch never mixes with ROS packages. Open a new terminal; do not run \texttt{colcon} inside the venv.
+\begin{sh}
+python3 -m venv ~/wnav_rl && source ~/wnav_rl/bin/activate
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install stable-baselines3==2.9.2 gymnasium==1.4.0 pyyaml numpy
+cd ~/wnav_ws/src/wnav
+env -u PYTHONPATH python scripts/evaluate.py       # score the supplied policy first
+\end{sh}
+\checkpoint{Results are close to the table in Section 1. Small differences between library versions are normal.}
+
+Retrain (this \textbf{overwrites} the supplied model, so back up \texttt{models/} first):
+\begin{sh}
+cp -r models models_backup
+env -u PYTHONPATH python scripts/train.py --steps 3000000 --envs 8
+env -u PYTHONPATH python scripts/train.py --resume --steps 500000     # optional
+\end{sh}
+Watch \texttt{ep\_rew\_mean} rise. More steps are not always better: an earlier run here got worse on box scenes between checkpoints, so always compare with \texttt{evaluate.py} and keep the better \texttt{policy.npz}. Then rebuild: \texttt{cd \textasciitilde/wnav\_ws \&\& colcon build}.
+
+\textbf{Changing the map:} edit \texttt{warehouse.yaml}, then run \texttt{python3 scripts/make\_world.py}, re-evaluate, retrain if scores drop, and rebuild. Keep aisles at least 1.3 m wide.
+
+\section{Phase 3: Robot, sensors and world in Gazebo}
+\begin{sh}
+ros2 launch wnav sim.launch.py                # headless:=true if the GUI is slow
+# second terminal
+ros2 topic list
+ros2 topic hz /scan                           # about 10 Hz in sim time
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+\end{sh}
+Lower the teleop speed with \texttt{z} before driving. Gazebo keeps the last command, so press \texttt{k} to stop.
+
+The model uses simple shapes with Quanser's dimensions: diameter 0.57 m, wheel separation 0.3928 m, wheel radius 0.04445 m, lidar 0.15 m ahead of the axle. For Quanser's meshes, see their \texttt{urdf\_representations} repository; its plugins and joint limits need adapting for Harmonic.
+
+\checkpoint{The robot sits level; \texttt{i} drives it forward and \texttt{/odom} x increases; \texttt{j} turns left; \texttt{/scan}, \texttt{/imu} and \texttt{/camera/image\_raw} publish.}
+
+\section{Phase 4: Autonomous navigation in simulation}
+\subsection{Navigator logic (10 Hz)}
+\begin{center}\begin{tikzpicture}[node distance=6mm and 18mm]
+\node[b](s){Have a path?};\node[d,below=of s](f){Sensors fresh\\(0.5 s)?};\node[b,right=of f](stop){Publish zero};
+\node[d,below=of f](g){Goal within\\0.25 m?};\node[b,right=of g](ok){Log success};
+\node[d,below=of g](t){Timed out?};\node[b,right=of t](to){Log timeout};
+\node[b,below=of t](c){Move carrot, build observation, run policy};
+\node[b,below=of c](sf){Safety stop, publish \texttt{/cmd\_vel}};
+\draw[a](s)--(f);\draw[a](f)--node[above]{\scriptsize no}(stop);\draw[a](f)--node[right]{\scriptsize yes}(g);
+\draw[a](g)--node[above]{\scriptsize yes}(ok);\draw[a](g)--node[right]{\scriptsize no}(t);
+\draw[a](t)--node[above]{\scriptsize yes}(to);\draw[a](t)--node[right]{\scriptsize no}(c);\draw[a](c)--(sf);
+\end{tikzpicture}\end{center}
+
+\subsection{Run}
+Restart the simulation so the robot is at the start pose (odometry must begin there).
+\begin{sh}
+# terminal 1
+ros2 launch wnav sim.launch.py
+# terminal 2: first the baseline, to debug the plumbing
+ros2 launch wnav nav.launch.py mode:=pursuit
+# terminal 3
+rviz2 --ros-args -p use_sim_time:=true
+\end{sh}
+In RViz set Fixed Frame to \texttt{map}, add RobotModel (topic \texttt{/robot\_description}), LaserScan \texttt{/scan} and Path \texttt{/wnav/path}. Click \emph{2D Goal Pose}, or:
+\begin{sh}
+ros2 topic pub --once /goal_pose geometry_msgs/msg/PoseStamped \
+  "{header: {frame_id: map}, pose: {position: {x: 7.2, y: 0.8}}}"
+\end{sh}
+\checkpoint{The path goes around shelves and the robot reaches the goal. In RViz the laser points lie on the shelf faces. If they do not, fix frames before going further.}
+
+Then stop terminal 2 and relaunch with \texttt{nav.launch.py} (policy mode). Test goals (7.2, 0.8), (4.9, 1.0), (7.0, 5.0). The last passes near unmapped boxes.
+
+\subsection{Judging}
+Each run appends to \texttt{\textasciitilde/wnav\_runs.csv}:
+\begin{itemize}
+\item \textbf{Pace:} \texttt{planned\_m / time\_s}.
+\item \textbf{No collision:} watch the run; \texttt{min\_range\_m} is measured from the robot centre, and values near 0.29 mean contact or a near miss. It cannot see objects below or above the lidar plane.
+\item \textbf{Route:} \texttt{driven\_m / planned\_m}; about 1.0--1.1 is good.
+\end{itemize}
+Run each goal five times per controller and report success rate and averages.
+
+\section{Phase 5: Real QBot Platform}
+\subsection{Distribution}
+Quanser's repository states that the physical QBot runs \textbf{ROS 2 Humble}. Communication between Jazzy and Humble is not a supported setup, so run the three \texttt{wnav} nodes \emph{on the Jetson} under Humble and use the laptop only for SSH. No PyTorch is needed there. This has not been tried on Humble.
+
+\begin{sh}
+# on the laptop
+scp -r ~/wnav_ws/src/wnav nvidia@<qbot-ip>:~/ros2_ws/src/
+# on the QBot
+source /opt/ros/humble/setup.bash
+cd ~/ros2_ws && colcon build --packages-select wnav && source install/setup.bash
+\end{sh}
+Use your installed \texttt{qbot\_platform\_ros2}. If it lacks the launch file below, compare with the current GitHub version before updating.
+
+\subsection{Make a real map}
+Copy \texttt{warehouse.yaml} to \texttt{\textasciitilde/lab.yaml}. Measure your area and obstacles with a tape, and set \texttt{size}, \texttt{shelves} and \texttt{start}. Place the robot exactly at \texttt{start}, facing the given yaw. A 3.6 m square mat fits only one or two small obstacles with a 0.57 m robot.
+
+\subsection{Bring up, in this order}
+\begin{sh}
+# terminal 1: WHEELS OFF THE GROUND for the first tests
+ros2 launch qbot_hardware qbp_mapless_nav_bringup_launch.py localization:=true
+# terminal 2
+ros2 topic list                     # expect /scan /odom /qbot_imu /cmd_vel
+ros2 launch wnav nav.launch.py platform:=hardware map:=$HOME/lab.yaml mode:=pursuit
+# terminal 3
+ros2 topic echo /wnav/state
+\end{sh}
+\textbf{Box test (mandatory).} Put a box 0.5 m in front. In \texttt{/wnav/state} (indices from 0) entries 17--18 must be the small ones. For a box on the left expect about 27; on the right about 9. If not, correct \texttt{lidar\_yaw} in \texttt{hardware.yaml} and rebuild.
+
+\textbf{Odometry test.} Push the robot 1 m forward: \texttt{/odom} x should rise by about 1. Rotate left: yaw should increase.
+
+Then put it on the floor, keep a person at the stop (\texttt{Ctrl+C} in the navigation terminal), keep \texttt{v\_max} at 0.2, run pursuit, then policy. Send goals with the \texttt{ros2 topic pub} command above.
+
+\checkpoint{Box and odometry tests pass, and stopping the navigator stops the robot, before any floor run.}
+
+\section{Troubleshooting}
+\begin{tabularx}{\linewidth}{p{5.2cm}X}\toprule
+Symptom & Action\\\midrule
+Black or crashing Gazebo window & \texttt{wsl --update}; try \texttt{export LIBGL\_ALWAYS\_SOFTWARE=1} (slow), or \texttt{headless:=true}\\
+\texttt{/scan} empty or all inf & Rendering problem; check \texttt{glxinfo -B}; change \texttt{ogre2} to \texttt{ogre} in \texttt{make\_world.py}, regenerate, rebuild\\
+\texttt{waiting for [...]} & The named input is missing: \texttt{sec} is scan, \texttt{v} odom, \texttt{w} IMU\\
+No path & Goal or start is within 0.45 m of a wall or shelf; no odometry yet\\
+Path drawn but no motion & Check \texttt{ros2 topic echo /cmd\_vel}; safety stop triggers if something is just ahead\\
+Robot times out near a box & Gap too narrow, or goal next to the box. There is no replanning yet\\
+Drifts from the path on hardware & Odometry drift; restart at the start pose\\
+Edits have no effect & Rebuild and source; installed copies are used\\\bottomrule\end{tabularx}
+
+\section{Extensions, in order of value}
+\begin{enumerate}
+\item Replan when stuck, adding current lidar hits to the grid as temporary obstacles. This targets the remaining failures on box scenes.
+\item Localise against a map (\texttt{slam\_toolbox} or Nav2 AMCL) to remove drift.
+\item Compare with Nav2 and with Quanser's \texttt{qbot\_rl\_deploy} on the same goals.
+\item Use the RealSense camera for obstacles below the lidar plane, or AprilTags for position fixes.
+\end{enumerate}
+
+\section{References and code bases}
+Consulted while writing (cloned or searched, December 2026):
+\begin{itemize}
+\item Quanser ROS 2 drivers, navigation, RL deploy: \url{https://github.com/quanser/qbot_platform_ros2}
+\item Quanser URDF files: \url{https://github.com/quanser/urdf_representations}
+\item QBot Platform specifications: \url{https://www.quanser.com/products/qbot-platform/}
+\item ROS--Gazebo bridge and version pairing: \url{https://github.com/gazebosim/ros_gz}
+\item Jazzy + Harmonic tutorial: \url{https://github.com/MOGI-ROS/Week-3-4-Gazebo-basics}
+\end{itemize}
+Further reading (standard sources, not opened for this guide):
+\begin{itemize}
+\item ROS 2 Jazzy docs: \url{https://docs.ros.org/en/jazzy/}
+\item Gazebo Harmonic docs: \url{https://gazebosim.org/docs/harmonic/}
+\item Stable-Baselines3: \url{https://github.com/DLR-RM/stable-baselines3}
+\item Gymnasium: \url{https://gymnasium.farama.org/}
+\item Schulman et al., \emph{Proximal Policy Optimization Algorithms}, \url{https://arxiv.org/abs/1707.06347}
+\item Hart, Nilsson, Raphael, \emph{A formal basis for the heuristic determination of minimum cost paths}, IEEE Trans. SSC, 1968
+\end{itemize}
+
+\appendix\newpage
+\section{Source code (identical to the zip)}
+\file{config/warehouse.yaml}{}
+\file{wnav/common.py}{Python}
+\file{wnav/planner.py}{Python}
+\file{wnav/env.py}{Python}
+\file{wnav/policy.py}{Python}
+\file{scripts/train.py}{Python}
+\file{scripts/evaluate.py}{Python}
+\file{wnav/bind_sensor.py}{Python}
+\file{wnav/planner_node.py}{Python}
+\file{wnav/navigator_node.py}{Python}
+\file{launch/sim.launch.py}{Python}
+\file{launch/nav.launch.py}{Python}
+\file{config/sim.yaml}{}
+\file{config/hardware.yaml}{}
+\file{config/bridge.yaml}{}
+\file{scripts/make_urdf.py}{Python}
+\file{scripts/make_world.py}{Python}
+\file{setup.py}{Python}
+\file{package.xml}{}
+\end{document}

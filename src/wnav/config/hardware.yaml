@@ -1,0 +1,10 @@
+/**:
+  ros__parameters:
+    use_sim_time: false
+    scan_topic: /scan
+    odom_topic: /odom        # from Quanser scan_match_node
+    imu_topic: /qbot_imu
+    lidar_x: 0.15            # Quanser fixed_lidar_frame / observation_builder
+    lidar_yaw: 1.5708        # VERIFY with the box test before driving
+    image_topic: /camera/color_image
+    v_max: 0.2               # raise only after clean runs

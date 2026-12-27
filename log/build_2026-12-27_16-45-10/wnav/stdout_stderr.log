@@ -1,0 +1,70 @@
+running egg_info
+creating ../../build/wnav/wnav.egg-info
+writing ../../build/wnav/wnav.egg-info/PKG-INFO
+writing dependency_links to ../../build/wnav/wnav.egg-info/dependency_links.txt
+writing entry points to ../../build/wnav/wnav.egg-info/entry_points.txt
+writing requirements to ../../build/wnav/wnav.egg-info/requires.txt
+writing top-level names to ../../build/wnav/wnav.egg-info/top_level.txt
+writing manifest file '../../build/wnav/wnav.egg-info/SOURCES.txt'
+reading manifest file '../../build/wnav/wnav.egg-info/SOURCES.txt'
+writing manifest file '../../build/wnav/wnav.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/unixd/wnav_ws/build/wnav/build
+creating /home/unixd/wnav_ws/build/wnav/build/lib
+creating /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+copying wnav/env.py -> /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+copying wnav/bind_sensor.py -> /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+copying wnav/__init__.py -> /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+copying wnav/planner_node.py -> /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+copying wnav/planner.py -> /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+copying wnav/common.py -> /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+copying wnav/policy.py -> /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+copying wnav/navigator_node.py -> /home/unixd/wnav_ws/build/wnav/build/lib/wnav
+running install
+running install_lib
+creating /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+copying /home/unixd/wnav_ws/build/wnav/build/lib/wnav/env.py -> /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+copying /home/unixd/wnav_ws/build/wnav/build/lib/wnav/bind_sensor.py -> /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+copying /home/unixd/wnav_ws/build/wnav/build/lib/wnav/__init__.py -> /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+copying /home/unixd/wnav_ws/build/wnav/build/lib/wnav/planner_node.py -> /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+copying /home/unixd/wnav_ws/build/wnav/build/lib/wnav/planner.py -> /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+copying /home/unixd/wnav_ws/build/wnav/build/lib/wnav/common.py -> /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+copying /home/unixd/wnav_ws/build/wnav/build/lib/wnav/policy.py -> /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+copying /home/unixd/wnav_ws/build/wnav/build/lib/wnav/navigator_node.py -> /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav
+byte-compiling /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav/env.py to env.cpython-312.pyc
+byte-compiling /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav/bind_sensor.py to bind_sensor.cpython-312.pyc
+byte-compiling /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav/__init__.py to __init__.cpython-312.pyc
+byte-compiling /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav/planner_node.py to planner_node.cpython-312.pyc
+byte-compiling /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav/planner.py to planner.cpython-312.pyc
+byte-compiling /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav/common.py to common.cpython-312.pyc
+byte-compiling /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav/policy.py to policy.cpython-312.pyc
+byte-compiling /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav/navigator_node.py to navigator_node.cpython-312.pyc
+running install_data
+creating /home/unixd/wnav_ws/install/wnav/share/ament_index
+creating /home/unixd/wnav_ws/install/wnav/share/ament_index/resource_index
+creating /home/unixd/wnav_ws/install/wnav/share/ament_index/resource_index/packages
+copying resource/wnav -> /home/unixd/wnav_ws/install/wnav/share/ament_index/resource_index/packages
+copying package.xml -> /home/unixd/wnav_ws/install/wnav/share/wnav
+creating /home/unixd/wnav_ws/install/wnav/share/wnav/launch
+copying launch/sim.launch.py -> /home/unixd/wnav_ws/install/wnav/share/wnav/launch
+copying launch/nav.launch.py -> /home/unixd/wnav_ws/install/wnav/share/wnav/launch
+creating /home/unixd/wnav_ws/install/wnav/share/wnav/config
+copying config/bridge.yaml -> /home/unixd/wnav_ws/install/wnav/share/wnav/config
+copying config/sim.yaml -> /home/unixd/wnav_ws/install/wnav/share/wnav/config
+copying config/warehouse.yaml -> /home/unixd/wnav_ws/install/wnav/share/wnav/config
+copying config/hardware.yaml -> /home/unixd/wnav_ws/install/wnav/share/wnav/config
+creating /home/unixd/wnav_ws/install/wnav/share/wnav/urdf
+copying urdf/qbot.urdf:Zone.Identifier -> /home/unixd/wnav_ws/install/wnav/share/wnav/urdf
+copying urdf/qbot.urdf -> /home/unixd/wnav_ws/install/wnav/share/wnav/urdf
+creating /home/unixd/wnav_ws/install/wnav/share/wnav/worlds
+copying worlds/warehouse.sdf -> /home/unixd/wnav_ws/install/wnav/share/wnav/worlds
+creating /home/unixd/wnav_ws/install/wnav/share/wnav/models
+copying models/policy.npz -> /home/unixd/wnav_ws/install/wnav/share/wnav/models
+running install_egg_info
+Copying ../../build/wnav/wnav.egg-info to /home/unixd/wnav_ws/install/wnav/lib/python3.12/site-packages/wnav-0.1.0-py3.12.egg-info
+running install_scripts
+Installing bind_sensor script to /home/unixd/wnav_ws/install/wnav/lib/wnav
+Installing navigator script to /home/unixd/wnav_ws/install/wnav/lib/wnav
+Installing planner script to /home/unixd/wnav_ws/install/wnav/lib/wnav
+writing list of installed files to '/home/unixd/wnav_ws/build/wnav/install.log'
